@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyên Tố Lưu Huỳnh — Sulfur (S, Z = 16)</title>
+  <style>
+    :root {
+      --bg-dark: #0c0b05;
+      --card-bg: rgba(26, 23, 10, 0.85);
+      --sulfur-yellow: #facc15;
+      --sulfur-amber: #f59e0b;
+      --flame-blue: #38bdf8;
+      --flame-indigo: #6366f1;
+      --text-main: #fefce8;
+      --text-muted: #d6d3b1;
+      --border-glow: rgba(250, 204, 21, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(250, 204, 21, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(245, 158, 11, 0.12), transparent 45%);
+      transition: background 0.6s ease;
+    }
+
+    body.burning-mode {
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.25), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.2), transparent 50%);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header & Element Tile */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      box-shadow: 0 0 32px rgba(250, 204, 21, 0.12);
+      margin-bottom: 28px;
+    }
+
+    .hero-text {
+      flex: 1 1 520px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--sulfur-yellow);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fff;
+      text-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    button {
+      cursor: pointer;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid var(--sulfur-yellow);
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--sulfur-yellow);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: var(--sulfur-yellow);
+      color: #0c0b05;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.6);
+    }
+
+    button.flame-btn {
+      border-color: var(--flame-blue);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--flame-blue);
+    }
+
+    button.flame-btn:hover,
+    button.flame-btn.active {
+      background: var(--flame-blue);
+      color: #06121e;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.75);
+    }
+
+    /* Periodic Tile */
+    .element-tile {
+      width: 175px;
+      height: 195px;
+      border: 2px solid var(--sulfur-yellow);
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.18), rgba(12, 11, 5, 0.95));
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.25), inset 0 0 18px rgba(250, 204, 21, 0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+
+    body.burning-mode .element-tile {
+      border-color: var(--flame-blue);
+      box-shadow: 0 0 34px rgba(56, 189, 248, 0.55);
+    }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--sulfur-yellow);
+    }
+
+    .tile-symbol {
+      font-size: 4.2rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 0 20px var(--sulfur-yellow);
+    }
+
+    body.burning-mode .tile-symbol {
+      text-shadow: 0 0 24px var(--flame-blue);
+    }
+
+    .tile-bottom {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .tile-bottom strong {
+      display: block;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    /* Grid Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--sulfur-yellow);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Atom SVG */
+    .atom-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg.atom-svg {
+      width: 280px;
+      height: 280px;
+      overflow: visible;
+    }
+
+    .orbit {
+      fill: none;
+      stroke: rgba(250, 204, 21, 0.28);
+      stroke-width: 1.4;
+      stroke-dasharray: 4 3;
+    }
+
+    .electron {
+      fill: var(--sulfur-yellow);
+      filter: drop-shadow(0 0 6px var(--sulfur-yellow));
+    }
+
+    body.burning-mode .electron {
+      fill: var(--flame-blue);
+      filter: drop-shadow(0 0 8px var(--flame-blue));
+    }
+
+    .spin-1 { animation: spin 7s linear infinite; transform-origin: 140px 140px; }
+    .spin-2 { animation: spin 12s linear infinite reverse; transform-origin: 140px 140px; }
+    .spin-3 { animation: spin 18s linear infinite; transform-origin: 140px 140px; }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .shell-info {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Data Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.14);
+      font-size: 0.95rem;
+    }
+
+    td:first-child {
+      color: var(--text-muted);
+      width: 46%;
+    }
+
+    td:last-child {
+      font-weight: 600;
+      color: #fff;
+      text-align: right;
+    }
+
+    /* Allotropes & Reactions */
+    .pill-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .sub-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(250, 204, 21, 0.22);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .sub-box h3 {
+      color: var(--sulfur-amber);
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .sub-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .equation {
+      background: rgba(12, 11, 5, 0.8);
+      border-left: 3px solid var(--sulfur-yellow);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.95rem;
+      color: #fef08a;
+    }
+
+    .status-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      font-size: 0.92rem;
+      color: #fef9c3;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="hero-text">
+        <span class="badge">CHU KỲ 3 • NHÓM VIA (CHALCOGEN) • PHI KIM</span>
+        <h1>LƯU HUỲNH (SULFUR)</h1>
+        <p class="subtitle">
+          Nguyên tố phi kim màu vàng chanh đặc trưng, tồn tại tự do quanh miệng núi lửa và là nguyên liệu cốt lõi để sản xuất axit sunfuric (H₂SO₄) — "máu của ngành công nghiệp hóa chất".
+        </p>
+        <div class="btn-group">
+          <button id="toggleAllotrope" onclick="switchAllotrope()">Chuyển dạng thù hình: Tà phương (Sα)</button>
+          <button id="toggleBurn" class="flame-btn" onclick="toggleFlame()">Mô phỏng đốt cháy (Ngọn lửa xanh)</button>
+        </div>
+        <div id="simStatus" class="status-banner">
+          Trạng thái tinh thể: <strong>Lưu huỳnh tà phương (Sα)</strong> — bền vững ở nhiệt độ thường (&lt; 95,5°C), cấu tạo vòng vương miện 8 nguyên tử <strong>S₈</strong>.
+        </div>
+      </div>
+
+      <div class="element-tile">
+        <div class="tile-top">
+          <span>16</span>
+          <span>32.06</span>
+        </div>
+        <div class="tile-symbol">S</div>
+        <div class="tile-bottom">
+          <strong>Sulfur</strong>
+          [Ne] 3s² 3p⁴
+        </div>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <!-- Mô hình nguyên tử -->
+      <div class="card atom-wrapper">
+        <h2>Mô Hình Lớp Vỏ Nguyên Tử (2 - 8 - 6)</h2>
+        <svg class="atom-svg" viewBox="0 0 280 280">
+          <!-- Hạt nhân -->
+          <circle cx="140" cy="140" r="22" fill="#facc15" opacity="0.25" />
+          <circle cx="140" cy="140" r="15" fill="#f59e0b" />
+          <text x="140" y="145" text-anchor="middle" fill="#0c0b05" font-weight="800" font-size="13">16+</text>
+
+          <!-- Các quỹ đạo -->
+          <circle class="orbit" cx="140" cy="140" r="45" />
+          <circle class="orbit" cx="140" cy="140" r="82" />
+          <circle class="orbit" cx="140" cy="140" r="120" />
+
+          <!-- Lớp 1: 2e -->
+          <g class="spin-1">
+            <circle class="electron" cx="140" cy="95" r="4.5" />
+            <circle class="electron" cx="140" cy="185" r="4.5" />
+          </g>
+
+          <!-- Lớp 2: 8e -->
+          <g class="spin-2">
+            <circle class="electron" cx="140" cy="58" r="4.5" />
+            <circle class="electron" cx="198" cy="82" r="4.5" />
+            <circle class="electron" cx="222" cy="140" r="4.5" />
+            <circle class="electron" cx="198" cy="198" r="4.5" />
+            <circle class="electron" cx="140" cy="222" r="4.5" />
+            <circle class="electron" cx="82" cy="198" r="4.5" />
+            <circle class="electron" cx="58" cy="140" r="4.5" />
+            <circle class="electron" cx="82" cy="82" r="4.5" />
+          </g>
+
+          <!-- Lớp 3: 6e hóa trị -->
+          <g class="spin-3">
+            <circle class="electron" cx="140" cy="20" r="5" />
+            <circle class="electron" cx="244" cy="80" r="5" />
+            <circle class="electron" cx="244" cy="200" r="5" />
+            <circle class="electron" cx="140" cy="260" r="5" />
+            <circle class="electron" cx="36" cy="200" r="5" />
+            <circle class="electron" cx="36" cy="80" r="5" />
+          </g>
+        </svg>
+        <div class="shell-info">
+          Lớp K: <strong>2e</strong> • Lớp L: <strong>8e</strong> • Lớp M (hóa trị): <strong>6e</strong>
+        </div>
+      </div>
+
+      <!-- Thông số vật lý & hóa học -->
+      <div class="card">
+        <h2>Thông Số Vật Lý & Hóa Học</h2>
+        <table>
+          <tr><td>Số hiệu nguyên tử (Z)</td><td>16</td></tr>
+          <tr><td>Nguyên tử khối trung bình</td><td>32,06 u</td></tr>
+          <tr><td>Độ âm điện (Pauling)</td><td>2,58</td></tr>
+          <tr><td>Số oxi hóa phổ biến</td><td>-2, 0, +4, +6</td></tr>
+          <tr><td>Nhiệt độ nóng chảy (Sα)</td><td>115,21 °C</td></tr>
+          <tr><td>Nhiệt độ sôi</td><td>444,6 °C</td></tr>
+          <tr><td>Khối lượng riêng</td><td>2,07 g/cm³ (Sα)</td></tr>
+          <tr><td>Tính tan</td><td>Không tan trong nước, tan tốt trong CS₂</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Tính chất hóa học -->
+      <div class="card">
+        <h2>Tính Chất Hóa Học Tiêu Biểu</h2>
+        <p style="color: var(--text-muted); margin-bottom: 12px;">
+          Do có số oxi hóa trung gian <strong>0</strong>, lưu huỳnh vừa thể hiện tính <strong>oxi hóa</strong> (khi gặp kim loại, H₂) vừa thể hiện tính <strong>khử</strong> (khi gặp phi kim mạnh hơn như O₂, F₂).
+        </p>
+        <div class="equation">Fe + S &xrightarrow; FeS &nbsp;(t°, tính oxi hóa)</div>
+        <div class="equation">Hg + S &rarr; HgS &nbsp;(ngay ở nhiệt độ thường)</div>
+        <div class="equation">S + O₂ &xrightarrow; SO₂ &nbsp;(t°, ngọn lửa xanh lam nhạt)</div>
+        <div class="equation">S + 6HNO₃(đặc) &xrightarrow; H₂SO₄ + 6NO₂ + 2H₂O</div>
+      </div>
+
+      <!-- Ứng dụng thực tiễn -->
+      <div class="card">
+        <h2>Ứng Dụng Thực Tiễn & Lịch Sử</h2>
+        <div class="pill-box">
+          <div class="sub-box">
+            <h3>Sản xuất Axit Sunfuric</h3>
+            <p>Khoảng 85–90% sản lượng lưu huỳnh thế giới dùng để điều chế H₂SO₄ cho phân bón, pin ắc quy và luyện kim.</p>
+          </div>
+          <div class="sub-box">
+            <h3>Lưu hóa cao su</h3>
+            <p>Tạo cầu nối đisunfua (-S-S-) giúp cao su tăng độ đàn hồi, chịu nhiệt và chống mài mòn làm lốp xe.</p>
+          </div>
+          <div class="sub-box">
+            <h3>Nông nghiệp & Y dược</h3>
+            <p>Chế tạo thuốc trừ nấm bệnh cây trồng, thuốc mỡ trị ghẻ/nấm da và diêm, thuốc súng đen.</p>
+          </div>
+          <div class="sub-box">
+            <h3>Lịch sử cổ đại</h3>
+            <p>Được biết đến từ thời cổ đại với tên "Brimstone" (đá cháy). Antoine Lavoisier xác nhận S là nguyên tố năm 1777.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Tài liệu trực quan Hóa học Chu kỳ 3 • Nguyên tố Lưu huỳnh (S - 16)
+    </footer>
+  </div>
+
+  <script>
+    let allotropeIndex = 0;
+    const allotropes = [
+      {
+        btn: "Chuyển dạng thù hình: Tà phương (Sα)",
+        status: "Trạng thái tinh thể: <strong>Lưu huỳnh tà phương (Sα)</strong> — bền vững ở nhiệt độ thường (&lt; 95,5°C), cấu tạo vòng vương miện 8 nguyên tử <strong>S₈</strong>."
+      },
+      {
+        btn: "Chuyển dạng thù hình: Đơn tà (Sβ)",
+        status: "Trạng thái tinh thể: <strong>Lưu huỳnh đơn tà (Sβ)</strong> — hình kim dài, bền trong khoảng nhiệt độ từ <strong>95,5°C đến 119°C</strong>."
+      },
+      {
+        btn: "Chuyển dạng thù hình: Dẻo (Sμ)",
+        status: "Trạng thái vô định hình: <strong>Lưu huỳnh dẻo (Sμ)</strong> — mạch xoắn dài như cao su, tạo thành khi làm lạnh đột ngột lưu huỳnh nóng chảy ở ~200°C."
+      }
+    ];
+
+    function switchAllotrope() {
+      allotropeIndex = (allotropeIndex + 1) % allotropes.length;
+      document.getElementById("toggleAllotrope").textContent = allotropes[allotropeIndex].btn;
+      document.getElementById("simStatus").innerHTML = allotropes[allotropeIndex].status;
+    }
+
+    function toggleFlame() {
+      const body = document.body;
+      const btn = document.getElementById("toggleBurn");
+      const isBurning = body.classList.toggle("burning-mode");
+      btn.classList.toggle("active", isBurning);
+
+      if (isBurning) {
+        btn.textContent = "Tắt mô phỏng đốt cháy";
+        document.getElementById("simStatus").innerHTML =
+          "Phản ứng cháy: <strong>S + O₂ → SO₂</strong> — Cháy trong không khí với ngọn lửa <strong>xanh lam nhạt</strong>, sinh ra khí sunfurơ mùi hắc đặc trưng.";
+      } else {
+        btn.textContent = "Mô phỏng đốt cháy (Ngọn lửa xanh)";
+        document.getElementById("simStatus").innerHTML = allotropes[allotropeIndex].status;
+      }
+    }
+  </script>
+</body>
+</html>
